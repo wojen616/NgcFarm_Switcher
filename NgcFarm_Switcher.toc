@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: NgcFarm Switcher
+## Notes: NgcFarm module: separate action bars, keybinds, Edit Mode layout and interface settings per device (Laptop, Steam Deck...). Each installation applies its own profile at login, after the server's data arrived; preview, backup and undo.
+## Author: msngc
+## Version: 1.0.0
+## Dependencies: NgcFarm
+## OptionalDeps: EllesmereUI
+## SavedVariables: NgcFarmSwitcherDB
+## IconTexture: Interface\AddOns\NgcFarm_Switcher\Media\switcher
+## X-NgcFarm-Module: switcher
+## X-NgcFarm-Name: Switcher
+## X-NgcFarm-Action: Open device profiles
+
+Core.lua
+Categories.lua
+UI.lua
