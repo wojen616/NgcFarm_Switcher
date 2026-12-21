@@ -15,7 +15,7 @@ local addonName, ns = ...
 --    changes is copied (Undo puts it back).
 --  * Only addon API that Blizzard allows out of combat is used. No game file is touched, and
 --    synchronizeBindings / Config.wtf are never changed.
-local S = {VERSION = '1.0.0'}
+local S = {VERSION = '1.0.1'}
 ns.S = S
 _G.NgcFarmSwitcher = S
 
@@ -260,7 +260,7 @@ function S.Preview(name, only)
     local saved = S.Saved(name)
     local p = S.Profile(name)
     if not p then out.error = 'Choose a profile first.'; return out end
-    if not saved then out.error = 'This profile has nothing saved for this character yet: use Save first.' end
+    if not saved then out.error = 'This profile has nothing saved for this character yet: use Save current first.' end
     for _, c in ipairs(S.CATEGORIES) do
         local row = {cat = c, count = 0, lines = {}}
         local support, why = S.Supported(c)
@@ -375,7 +375,7 @@ function S.Apply(name, opts)
     if S.run then return false, 'Already applying: wait a moment.' end
     local p, saved = S.Profile(name), S.Saved(name)
     if not p then return false, 'Choose a profile first.' end
-    if not saved then return false, 'Nothing saved in this profile for this character: use Save first.' end
+    if not saved then return false, 'Nothing saved in this profile for this character: use Save current first.' end
     local only = {}
     if opts.ids then for _, id in ipairs(opts.ids) do only[id] = true end
     else

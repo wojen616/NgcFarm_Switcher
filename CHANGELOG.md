@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-12-21)
+- Clearer texts: messages name the *Save current* button; the Edit Mode import path is written the same
+  everywhere (*Edit Mode: Layout menu -> Import*); a skipped apply says where to apply it; shorter TOC
+  note. No behaviour changes.
+
 ## 1.0.0 (2026-12-20)
 - First version: NgcFarm module **Switcher** (Modules list, module menu, `/switcher`).
 - Named device profiles; each installation is assigned one by you (own SavedVariables, never guessed).

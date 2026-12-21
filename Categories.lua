@@ -407,7 +407,7 @@ S.AddCategory({
     Limits = function() return {
         'Selects the active Edit Mode layout by its name (account or character layout, or a preset).',
         'What a layout contains is not written by Switcher (that can break Edit Mode for addons).',
-        'If the layout is missing on this device, import it: Edit Mode -> Import, the string from /switcher layout.',
+        'Layout missing on this device? In Edit Mode: Layout menu -> Import, with the string from /switcher layout.',
         'Only out of combat and not while Edit Mode is open. No /reload needed.',
     } end,
     Capture = function()
@@ -440,7 +440,7 @@ S.AddCategory({
     Verify = function(saved, cur)
         if cur and cur.name == saved.name then return {} end
         if not E.Find(saved.name, saved.type) then
-            return {('Layout "%s" is not on this device: Edit Mode -> Import (string: /switcher layout).'):format(tostring(saved.name))}
+            return {('Layout "%s" is not on this device: Edit Mode, Layout menu -> Import (string: /switcher layout).'):format(tostring(saved.name))}
         end
         return {('Layout "%s" is not active.'):format(tostring(saved.name))}
     end,
