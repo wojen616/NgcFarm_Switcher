@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2 — Tooltips (2026-12-30)
+- Server sync shows the current login behavior. Hold Shift for sync commands and how to undo them.
+
 ## 1.0.1 (2026-12-21)
 - Clearer texts: messages name the *Save current* button; the Edit Mode import path is written the same
   everywhere (*Edit Mode: Layout menu -> Import*); a skipped apply says where to apply it; shorter TOC

@@ -285,12 +285,19 @@ local function syncText()
     return 'Server sync here: ' .. table.concat(parts, ' · '), any
 end
 local function syncTip()
-    local lines = {'Read only: Switcher never changes these or Config.wtf.',
-        'Action bars are always kept by the server; Switcher puts this device\'s back at login.',
-        'Keybinds on: the server copy is loaded at login (then Switcher puts this device\'s keys back and the game sends them to the server).',
-        'To keep keybinds only on this device, type in chat on this device:',
-        {'/console synchronizeBindings 0', warn = true},
-        'Undo with /console synchronizeBindings 1. The same for synchronizeMacros and synchronizeSettings.'}
+    local name = S.Device()
+    local lines = {'Switcher reads these server settings without changing them.'}
+    if not name then lines[2] = 'No profile assigned to this device.'
+    elseif not S.AutoOn() then lines[2] = 'Automatic apply is off.'
+    elseif not S.Saved(name) then lines[2] = 'No settings saved for this character in ' .. name .. '.'
+    else
+        lines[2] = ('At login: %s (%s). Only enabled categories with changes apply.'):format(name,
+            S.ConfirmOn() and 'asks first' or 'automatic')
+    end
+    lines[3] = {'The server stores action bars. Synced keybinds load at login before the profile applies.', more = true}
+    lines[4] = {'Disable keybind sync on this device: /console synchronizeBindings 0', more = true}
+    lines[5] = {'Enable it again: /console synchronizeBindings 1', more = true}
+    lines[6] = {'For macros or settings, use synchronizeMacros or synchronizeSettings with 0 or 1.', note = true, more = true}
     return 'Server sync', lines
 end
 UI.SyncText, UI.SyncTip = syncText, syncTip

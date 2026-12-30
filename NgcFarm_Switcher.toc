@@ -2,7 +2,7 @@
 ## Title: NgcFarm Switcher
 ## Notes: NgcFarm module: own action bars, keybinds, Edit Mode layout and interface settings per device (laptop, Steam Deck...), applied at login; preview, backup and undo.
 ## Author: msngc
-## Version: 1.0.1
+## Version: 1.0.2
 ## Dependencies: NgcFarm
 ## OptionalDeps: EllesmereUI
 ## SavedVariables: NgcFarmSwitcherDB

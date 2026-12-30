@@ -15,7 +15,7 @@ local addonName, ns = ...
 --    changes is copied (Undo puts it back).
 --  * Only addon API that Blizzard allows out of combat is used. No game file is touched, and
 --    synchronizeBindings / Config.wtf are never changed.
-local S = {VERSION = '1.0.1'}
+local S = {VERSION = '1.0.2'}
 ns.S = S
 _G.NgcFarmSwitcher = S
 

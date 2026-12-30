@@ -10,7 +10,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NGCFARM = pathlib.Path(os.environ.get('NGCFARM', ROOT.parent / 'NgcFarm'))
 HARNESS = NGCFARM / 'tools' / 'test_main_window.lua'
-RUNNER = 'local failed = 0\nfor _, name in ipairs(order) do'
+RUNNER = 'for _, name in ipairs(order) do'
 
 TEST = r'''
 test('Switcher: page in the NgcFarm window', function()
